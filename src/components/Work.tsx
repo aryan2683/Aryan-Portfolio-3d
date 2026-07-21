@@ -2,31 +2,11 @@ import { useState, useCallback } from "react";
 import "./styles/Work.css";
 import WorkImage from "./WorkImage";
 import { MdArrowBack, MdArrowForward } from "react-icons/md";
+import { projects } from "../data/projects";
 
-const baseUrl = import.meta.env.BASE_URL;
-
-const projects = [
-  {
-    title: "LangTalk",
-    category: "Language Learning App (App Store Release)",
-    tools: "SwiftUI, Navigation Flows, UX Improvements, Bug Fixing",
-    image: `${baseUrl}images/langtalk_store.png`,
-    link: "https://apps.apple.com/in/app/langtalk-learn-languages/id6478437989",
-  },
-  {
-    title: "SmartCash",
-    category: "Fintech iOS App (App Store Release)",
-    tools: "SwiftUI/UIKit, MVVM, API Integration, Payments",
-    image: `${baseUrl}images/smartcash_store.png`,
-    link: "https://apps.apple.com/in/app/smartcash-psb/id1598558834",
-  },
-  {
-    title: "SmartGen",
-    category: "AI Energy Tracker (App Store Release)",
-    tools: "Swift, UIKit, State Management, Performance Tuning",
-    image: `${baseUrl}images/smartgen_store.webp`,
-    link: "https://apps.apple.com/in/app/smartgen-ai-energy-tracker/id6736756705",
-  },
+const orderedProjects = [
+  ...projects.filter((project) => project.featured),
+  ...projects.filter((project) => !project.featured),
 ];
 
 const Work = () => {
@@ -45,13 +25,13 @@ const Work = () => {
 
   const goToPrev = useCallback(() => {
     const newIndex =
-      currentIndex === 0 ? projects.length - 1 : currentIndex - 1;
+      currentIndex === 0 ? orderedProjects.length - 1 : currentIndex - 1;
     goToSlide(newIndex);
   }, [currentIndex, goToSlide]);
 
   const goToNext = useCallback(() => {
     const newIndex =
-      currentIndex === projects.length - 1 ? 0 : currentIndex + 1;
+      currentIndex === orderedProjects.length - 1 ? 0 : currentIndex + 1;
     goToSlide(newIndex);
   }, [currentIndex, goToSlide]);
 
@@ -89,8 +69,8 @@ const Work = () => {
                 transform: `translateX(-${currentIndex * 100}%)`,
               }}
             >
-              {projects.map((project, index) => (
-                <div className="carousel-slide" key={index}>
+              {orderedProjects.map((project, index) => (
+                <div className="carousel-slide" key={project.id}>
                   <div className="carousel-content">
                     <div className="carousel-info">
                       <div className="carousel-number">
@@ -98,13 +78,21 @@ const Work = () => {
                       </div>
                       <div className="carousel-details">
                         <h4>{project.title}</h4>
-                        <p className="carousel-category">
-                          {project.category}
+                        <p className="carousel-category">{project.category}</p>
+                        <p className="carousel-role">{project.role}</p>
+                        <p className="carousel-description">
+                          {project.description}
                         </p>
                         <div className="carousel-tools">
                           <span className="tools-label">Tools & Features</span>
                           <p>{project.tools}</p>
                         </div>
+                        {project.confidential && (
+                          <p className="carousel-confidential">
+                            Confidential enterprise platform — public link
+                            unavailable.
+                          </p>
+                        )}
                       </div>
                     </div>
                     <div className="carousel-image-wrapper">
@@ -122,13 +110,13 @@ const Work = () => {
 
           {/* Dot Indicators */}
           <div className="carousel-dots">
-            {projects.map((_, index) => (
+            {orderedProjects.map((project, index) => (
               <button
-                key={index}
+                key={project.id}
                 className={`carousel-dot ${index === currentIndex ? "carousel-dot-active" : ""
                   }`}
                 onClick={() => goToSlide(index)}
-                aria-label={`Go to project ${index + 1}`}
+                aria-label={`Go to project: ${project.title}`}
                 data-cursor="disable"
               />
             ))}

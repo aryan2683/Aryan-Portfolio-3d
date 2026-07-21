@@ -3,6 +3,7 @@ import "./styles/Loading.css";
 import { useLoading } from "../context/LoadingProvider";
 
 import Marquee from "react-fast-marquee";
+import { profile } from "../data/profile";
 
 const Loading = ({ percent }: { percent: number }) => {
   const { setIsLoading } = useLoading();
@@ -62,8 +63,14 @@ const Loading = ({ percent }: { percent: number }) => {
       <div className="loading-screen">
         <div className="loading-marquee">
           <Marquee>
-            <span> Full Stack Developer</span> <span>Software Engineer</span>
-            <span> Full Stack Developer</span> <span>Software Engineer</span>
+            <span> {profile.title}</span>
+            {profile.domains.map((domain) => (
+              <span key={domain}>{domain}</span>
+            ))}
+            <span> {profile.title}</span>
+            {profile.domains.map((domain) => (
+              <span key={`${domain}-repeat`}>{domain}</span>
+            ))}
           </Marquee>
         </div>
         <div

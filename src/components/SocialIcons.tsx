@@ -6,6 +6,7 @@ import "./styles/SocialIcons.css";
 import { TbNotes } from "react-icons/tb";
 import { useEffect } from "react";
 import HoverLinks from "./HoverLinks";
+import { links } from "../data/links";
 
 const SocialIcons = () => {
   useEffect(() => {
@@ -58,27 +59,19 @@ const SocialIcons = () => {
     <div className="icons-section">
       <div className="social-icons" data-cursor="icons" id="social">
         <span>
-          <a
-            href="https://github.com/aryan2683"
-            target="_blank"
-            rel="noreferrer"
-          >
+          <a href={links.github} target="_blank" rel="noreferrer">
             <FaGithub />
           </a>
         </span>
         <span>
-          <a
-            href="https://www.linkedin.com/in/aryan-singhal-1215b32aa"
-            target="_blank"
-            rel="noreferrer"
-          >
+          <a href={links.linkedin} target="_blank" rel="noreferrer">
             <FaLinkedinIn />
           </a>
         </span>
       </div>
       <a
         className="resume-button"
-        href={`${import.meta.env.BASE_URL}Aryan_Singhal_Resume.pdf`}
+        href={links.resume}
         target="_blank"
         rel="noreferrer"
       >

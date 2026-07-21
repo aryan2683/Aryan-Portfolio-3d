@@ -1,5 +1,8 @@
 import { MdArrowOutward, MdCopyright } from "react-icons/md";
 import "./styles/Contact.css";
+import { education } from "../data/experience";
+import { links } from "../data/links";
+import { profile } from "../data/profile";
 
 const Contact = () => {
   return (
@@ -10,34 +13,41 @@ const Contact = () => {
           <div className="contact-box">
             <h4>Connect</h4>
             <p>
-              <a href="mailto:aryansinghal126@gmail.com" data-cursor="disable">
-                Email — aryansinghal126@gmail.com
+              <a href={`mailto:${links.email}`} data-cursor="disable">
+                Email — {links.email}
               </a>
             </p>
             <p>
-              <a href="tel:+919911131674" data-cursor="disable">
-                Phone — +91 9911131674
+              <a
+                href={`tel:${links.phone.replace(/\s/g, "")}`}
+                data-cursor="disable"
+              >
+                Phone — {links.phone}
               </a>
             </p>
             <h4>Education</h4>
-            <p>
-              B.Tech Computer Science, Jaypee Institute of Information Technology
-              — 2021–2025
-            </p>
+            {education.map((item) => (
+              <p key={item.id}>
+                {item.degree}, {item.institution} — {item.period}
+              </p>
+            ))}
           </div>
           <div className="contact-box">
             <h4>Social</h4>
+            {links.socials.map((social) => (
+              <a
+                key={social.id}
+                href={social.url}
+                target="_blank"
+                rel="noreferrer"
+                data-cursor="disable"
+                className="contact-social"
+              >
+                {social.label} <MdArrowOutward />
+              </a>
+            ))}
             <a
-              href="https://www.linkedin.com/in/aryan-singhal-1215b32aa"
-              target="_blank"
-              rel="noreferrer"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              LinkedIn <MdArrowOutward />
-            </a>
-            <a
-              href="mailto:aryansinghal126@gmail.com"
+              href={`mailto:${links.email}`}
               target="_blank"
               rel="noreferrer"
               data-cursor="disable"
@@ -48,7 +58,7 @@ const Contact = () => {
           </div>
           <div className="contact-box">
             <h2>
-              Designed and Developed <br /> by <span>Aryan Singhal</span>
+              Designed and Developed <br /> by <span>{profile.fullName}</span>
             </h2>
             <h5>
               <MdCopyright /> 2026

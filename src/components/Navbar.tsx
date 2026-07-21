@@ -4,6 +4,7 @@ import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 import "./styles/Navbar.css";
+import { links } from "../data/links";
 
 gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
 export let smoother: ScrollSmoother;
@@ -23,8 +24,8 @@ const Navbar = () => {
     smoother.scrollTop(0);
     smoother.paused(true);
 
-    let links = document.querySelectorAll(".header ul a");
-    links.forEach((elem) => {
+    const navAnchors = document.querySelectorAll(".header ul a");
+    navAnchors.forEach((elem) => {
       let element = elem as HTMLAnchorElement;
       element.addEventListener("click", (e) => {
         if (window.innerWidth > 1024) {
@@ -46,13 +47,13 @@ const Navbar = () => {
           AS
         </a>
         <a
-          href="https://www.linkedin.com/in/aryan-singhal-1215b32aa"
+          href={links.linkedin}
           className="navbar-connect"
           data-cursor="disable"
           target="_blank"
           rel="noreferrer"
         >
-          linkedin.com/in/aryan-singhal-1215b32aa
+          {links.linkedinLabel}
         </a>
         <ul>
           <li>
