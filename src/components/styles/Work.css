@@ -88,6 +88,32 @@
   font-size: 16px;
 }
 
+.carousel-role {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--accentColor);
+}
+
+.carousel-description {
+  margin: 6px 0 0;
+  max-width: 520px;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--textSecondary);
+}
+
+.carousel-confidential {
+  margin: 10px 0 0;
+  font-size: 13px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--textMuted);
+}
+
 .carousel-tools {
   margin-top: 16px;
 }
@@ -315,6 +341,10 @@
 
   .carousel-details h4 {
     font-size: 20px;
+  }
+
+  .carousel-description {
+    font-size: 13px;
   }
 
   .carousel-content {

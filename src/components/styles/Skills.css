@@ -1,0 +1,80 @@
+.skills-section {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 80px 0;
+  /* Full-bleed black so the section never reveals whatever sits behind it */
+  background-color: var(--backgroundColor);
+}
+
+.skills-container {
+  margin: auto;
+}
+
+.skills-section h2 {
+  font-size: 70px;
+  font-weight: 500;
+  margin-top: 0;
+  margin-bottom: 50px;
+}
+
+.skills-section h2 > span {
+  color: var(--accentColor);
+}
+
+.skills-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.skills-group {
+  flex: 1 1 280px;
+  min-width: 260px;
+}
+
+.skills-group h3 {
+  margin: 0 0 15px;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accentColor);
+}
+
+.skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skills-tag {
+  font-size: 14px;
+  font-weight: 300;
+  padding: 4px 12px;
+  background-color: var(--surfaceGlass);
+  border: 1px solid var(--borderColor);
+  border-radius: 30px;
+  color: var(--textSecondary);
+}
+
+@media only screen and (max-width: 1400px) {
+  .skills-section h2 {
+    font-size: 50px;
+  }
+}
+
+@media only screen and (max-width: 900px) {
+  .skills-section {
+    padding: 50px 0;
+  }
+
+  .skills-section h2 {
+    font-size: 40px;
+    margin-bottom: 30px;
+  }
+
+  .skills-tag {
+    font-size: 12px;
+  }
+}

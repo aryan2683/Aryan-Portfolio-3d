@@ -1,4 +1,6 @@
 import "./styles/Career.css";
+import { achievements } from "../data/achievements";
+import { education, experience } from "../data/experience";
 
 const Career = () => {
   return (
@@ -12,62 +14,59 @@ const Career = () => {
           <div className="career-timeline">
             <div className="career-dot"></div>
           </div>
-          <div className="career-info-box">
-            <div className="career-info-in">
-              <div className="career-role">
-                <h4>Associate Software Engineer (iOS)</h4>
-                <h5>Quokka Labs · Noida</h5>
+          {experience.map((job) => (
+            <div key={job.id}>
+              <div className="career-info-box">
+                <div className="career-info-in">
+                  <div className="career-role">
+                    <h4>{job.role}</h4>
+                    <h5>
+                      {job.company} · {job.location}
+                    </h5>
+                  </div>
+                  <h3>{job.period}</h3>
+                </div>
+                <p>{job.summary}</p>
               </div>
-              <h3>2025–NOW</h3>
+              {job.stages.map((stage) => (
+                <div className="career-info-box career-stage" key={stage.id}>
+                  <div className="career-info-in">
+                    <div className="career-role">
+                      <h6 className="career-stage-label">{stage.label}</h6>
+                      <h4>{stage.title}</h4>
+                      <h5>{stage.context}</h5>
+                    </div>
+                    <h3>{stage.period}</h3>
+                  </div>
+                  <p>{stage.description}</p>
+                </div>
+              ))}
             </div>
-            <p>
-              Shipping end-to-end iOS features in production apps using
-              SwiftUI/UIKit, MVVM ViewModels, and robust REST API integrations.
-              Hardened critical workflows such as payments, plan selection, and
-              navigation through resilient error states and edge-case handling.
-            </p>
-          </div>
-          <div className="career-info-box">
-            <div className="career-info-in">
-              <div className="career-role">
-                <h4>Selected App Store Releases</h4>
-                <h5>Production Apps</h5>
+          ))}
+          {achievements.map((achievement) => (
+            <div className="career-info-box" key={achievement.id}>
+              <div className="career-info-in">
+                <div className="career-role">
+                  <h4>{achievement.title}</h4>
+                  <h5>Recognition · {achievement.issuer}</h5>
+                </div>
+                <h3>{achievement.date}</h3>
               </div>
-              <h3>2025–26</h3>
+              <p>{achievement.description}</p>
             </div>
-            <p>
-              SmartCash (Fintech), SmartGen (AI Energy Tracker), and LangTalk
-              (Language Learning). Collaborated with QA and product teams to debug
-              complex issues and ensure release-grade reliability.
-            </p>
-          </div>
-          <div className="career-info-box">
-            <div className="career-info-in">
-              <div className="career-role">
-                <h4>B.Tech, Computer Science</h4>
-                <h5>Jaypee Institute of Information Technology</h5>
+          ))}
+          {education.map((item) => (
+            <div className="career-info-box" key={item.id}>
+              <div className="career-info-in">
+                <div className="career-role">
+                  <h4>{item.degree}</h4>
+                  <h5>{item.institution}</h5>
+                </div>
+                <h3>{item.period}</h3>
               </div>
-              <h3>2021–25</h3>
+              <p>{item.description}</p>
             </div>
-            <p>
-              Completed Computer Science engineering in Noida and built a strong
-              foundation in software engineering, app architecture, and delivery.
-            </p>
-          </div>
-          <div className="career-info-box">
-            <div className="career-info-in">
-              <div className="career-role">
-                <h4>Core Strengths</h4>
-                <h5>Engineering Focus</h5>
-              </div>
-              <h3>ONGOING</h3>
-            </div>
-            <p>
-              MVVM architecture, protocol-oriented design, dependency injection,
-              XCTest unit testing, regression prevention, SwiftUI state
-              optimization, rendering efficiency, and memory-safe delivery.
-            </p>
-          </div>
+          ))}
         </div>
       </div>
     </div>

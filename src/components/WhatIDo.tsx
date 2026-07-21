@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import "./styles/WhatIDo.css";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { capabilities } from "../data/capabilities";
 
 const WhatIDo = () => {
   const containerRef = useRef<(HTMLDivElement | null)[]>([]);
@@ -58,82 +59,54 @@ const WhatIDo = () => {
               />
             </svg>
           </div>
-          <div
-            className="what-content what-noTouch"
-            ref={(el) => setRef(el, 0)}
-          >
-            <div className="what-border1">
-              <svg height="100%">
-                <line
-                  x1="0"
-                  y1="0"
-                  x2="100%"
-                  y2="0"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-                <line
-                  x1="0"
-                  y1="100%"
-                  x2="100%"
-                  y2="100%"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-              </svg>
-            </div>
-            <div className="what-corner"></div>
-
-            <div className="what-content-in">
-              <h3>IOS ENGINEERING</h3>
-              <h4>Production Feature Ownership</h4>
-              <p>
-                I build and ship production iOS features end-to-end, from API
-                integration and state management to navigation flows and release
-                hardening for critical user journeys.
-              </p>
-              <h5>Skillset & tools</h5>
-              <div className="what-content-flex">
-                <div className="what-tags">Swift</div>
-                <div className="what-tags">SwiftUI</div>
-                <div className="what-tags">UIKit</div>
-                <div className="what-tags">MVVM</div>
-                <div className="what-tags">Firebase</div>
+          {capabilities.map((capability, index) => (
+            <div
+              className="what-content what-noTouch"
+              ref={(el) => setRef(el, index)}
+              key={capability.id}
+            >
+              <div className="what-border1">
+                <svg height="100%">
+                  {index === 0 && (
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="100%"
+                      y2="0"
+                      stroke="white"
+                      strokeWidth="2"
+                      strokeDasharray="6,6"
+                    />
+                  )}
+                  <line
+                    x1="0"
+                    y1="100%"
+                    x2="100%"
+                    y2="100%"
+                    stroke="white"
+                    strokeWidth="2"
+                    strokeDasharray="6,6"
+                  />
+                </svg>
               </div>
-              <div className="what-arrow"></div>
+              <div className="what-corner"></div>
+
+              <div className="what-content-in">
+                <h3>{capability.title}</h3>
+                <h4>{capability.subtitle}</h4>
+                <p>{capability.description}</p>
+                <h5>Skillset & tools</h5>
+                <div className="what-content-flex">
+                  {capability.tags.map((tag) => (
+                    <div className="what-tags" key={tag}>
+                      {tag}
+                    </div>
+                  ))}
+                </div>
+                <div className="what-arrow"></div>
+              </div>
             </div>
-          </div>
-          <div
-            className="what-content what-noTouch"
-            ref={(el) => setRef(el, 1)}
-          >
-            <div className="what-border1">
-              <svg height="100%">
-                <line
-                  x1="0"
-                  y1="100%"
-                  x2="100%"
-                  y2="100%"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-              </svg>
-            </div>
-            <div className="what-corner"></div>
-            <div className="what-content-in">
-              <h3>QUALITY &amp; RELIABILITY</h3>
-              <h4>Performance, Stability, and Delivery</h4>
-              <p>
-                I focus on resilient error handling, regression prevention, and
-                performance-aware implementation so payment, onboarding, and plan
-                journeys stay stable in production.
-              </p>
-              <div className="what-arrow"></div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </div>

@@ -13,17 +13,18 @@ import {
 
 const baseUrl = import.meta.env.BASE_URL;
 const textureLoader = new THREE.TextureLoader();
+// Two clean branded textures — Swift and ML — mapped across all spheres
 const imageUrls = [
-  `${baseUrl}images/swift.svg`,
-  `${baseUrl}images/firebase.svg`,
-  `${baseUrl}images/ios.svg`,
-  `${baseUrl}images/swift.svg`,
-  `${baseUrl}images/firebase.svg`,
-  `${baseUrl}images/ios.svg`,
-  `${baseUrl}images/swift.svg`,
-  `${baseUrl}images/firebase.svg`,
+  `${baseUrl}images/tech_swift.svg`,
+  `${baseUrl}images/tech_ml.svg`,
 ];
-const textures = imageUrls.map((url) => textureLoader.load(url));
+// Tile each texture 3× around the sphere so the icon stays visible from any angle
+const textures = imageUrls.map((url) =>
+  textureLoader.load(url, (texture) => {
+    texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+    texture.repeat.set(3, 1);
+  })
+);
 
 const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
 

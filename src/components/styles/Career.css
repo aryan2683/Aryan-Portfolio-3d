@@ -82,6 +82,27 @@
   color: var(--accentColor);
 }
 
+/* Stage rows are sub-entries of the single employer entry above them */
+.career-stage .career-info-in h4 {
+  font-size: 24px;
+  line-height: 26px;
+}
+
+.career-stage .career-info-in h3 {
+  font-size: 30px;
+  line-height: 32px;
+  color: var(--textMuted);
+}
+
+.career-stage-label {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accentColor);
+}
+
 .career-timeline {
   position: absolute;
   top: -50px;
