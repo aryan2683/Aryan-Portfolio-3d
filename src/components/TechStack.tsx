@@ -1,226 +1,121 @@
-import * as THREE from "three";
-import { useRef, useMemo, useState, useEffect } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment } from "@react-three/drei";
-import { EffectComposer, N8AO } from "@react-three/postprocessing";
+import { CSSProperties, useEffect, useRef, useState } from "react";
+import { IconType } from "react-icons";
 import {
-  BallCollider,
-  Physics,
-  RigidBody,
-  CylinderCollider,
-  RapierRigidBody,
-} from "@react-three/rapier";
+  SiAppstore,
+  SiGit,
+  SiHuggingface,
+  SiOptuna,
+  SiPython,
+  SiPytorch,
+  SiScikitlearn,
+  SiSwift,
+  SiTensorflow,
+} from "react-icons/si";
+import "./styles/TechStack.css";
+import { mlStack, productStack, Tech } from "../data/techStack";
 
-const baseUrl = import.meta.env.BASE_URL;
-const textureLoader = new THREE.TextureLoader();
-// Two clean branded textures — Swift and ML — mapped across all spheres
-const imageUrls = [
-  `${baseUrl}images/tech_swift.svg`,
-  `${baseUrl}images/tech_ml.svg`,
-];
-// Tile each texture 3× around the sphere so the icon stays visible from any angle
-const textures = imageUrls.map((url) =>
-  textureLoader.load(url, (texture) => {
-    texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-    texture.repeat.set(3, 1);
-  })
-);
-
-const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
-
-const spheres = [...Array(30)].map(() => ({
-  scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)],
-}));
-
-type SphereProps = {
-  vec?: THREE.Vector3;
-  scale: number;
-  r?: typeof THREE.MathUtils.randFloatSpread;
-  material: THREE.MeshPhysicalMaterial;
-  isActive: boolean;
+const icons: Record<string, IconType> = {
+  python: SiPython,
+  pytorch: SiPytorch,
+  huggingface: SiHuggingface,
+  tensorflow: SiTensorflow,
+  sklearn: SiScikitlearn,
+  optuna: SiOptuna,
+  swift: SiSwift,
+  appstore: SiAppstore,
+  git: SiGit,
 };
 
-function SphereGeo({
-  vec = new THREE.Vector3(),
-  scale,
-  r = THREE.MathUtils.randFloatSpread,
-  material,
-  isActive,
-}: SphereProps) {
-  const api = useRef<RapierRigidBody | null>(null);
-
-  useFrame((_state, delta) => {
-    if (!isActive) return;
-    delta = Math.min(0.1, delta);
-    const impulse = vec
-      .copy(api.current!.translation())
-      .normalize()
-      .multiply(
-        new THREE.Vector3(
-          -50 * delta * scale,
-          -150 * delta * scale,
-          -50 * delta * scale
-        )
-      );
-
-    api.current?.applyImpulse(impulse, true);
-  });
-
-  return (
-    <RigidBody
-      linearDamping={0.75}
-      angularDamping={0.15}
-      friction={0.2}
-      position={[r(20), r(20) - 25, r(20) - 10]}
-      ref={api}
-      colliders={false}
-    >
-      <BallCollider args={[scale]} />
-      <CylinderCollider
-        rotation={[Math.PI / 2, 0, 0]}
-        position={[0, 0, 1.2 * scale]}
-        args={[0.15 * scale, 0.275 * scale]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        scale={scale}
-        geometry={sphereGeometry}
-        material={material}
-        rotation={[0.3, 1, 1]}
-      />
-    </RigidBody>
-  );
-}
-
-type PointerProps = {
-  vec?: THREE.Vector3;
-  isActive: boolean;
-};
-
-function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
-  const ref = useRef<RapierRigidBody>(null);
-
-  useFrame(({ pointer, viewport }) => {
-    if (!isActive) return;
-    const targetVec = vec.lerp(
-      new THREE.Vector3(
-        (pointer.x * viewport.width) / 2,
-        (pointer.y * viewport.height) / 2,
-        0
-      ),
-      0.2
-    );
-    ref.current?.setNextKinematicTranslation(targetVec);
-  });
-
-  return (
-    <RigidBody
-      position={[100, 100, 100]}
-      type="kinematicPosition"
-      colliders={false}
-      ref={ref}
-    >
-      <BallCollider args={[2]} />
-    </RigidBody>
-  );
-}
+const allTech = [...mlStack, ...productStack];
 
 const TechStack = () => {
-  const [isActive, setIsActive] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const [isHeld, setIsHeld] = useState(false);
+  const [active, setActive] = useState(0);
 
+  // Orbits only spin while the section is on screen.
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) =>
-      setIsVisible(entry.isIntersecting)
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.2 }
     );
-    observer.observe(containerRef.current!);
+    observer.observe(sectionRef.current!);
     return () => observer.disconnect();
   }, []);
 
+  // Spotlight tours the stack on its own until someone picks a planet.
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY || document.documentElement.scrollTop;
-      const threshold = document
-        .getElementById("work")!
-        .getBoundingClientRect().top;
-      setIsActive(scrollY > threshold);
-    };
-    document.querySelectorAll(".header a").forEach((elem) => {
-      const element = elem as HTMLAnchorElement;
-      element.addEventListener("click", () => {
-        const interval = setInterval(() => {
-          handleScroll();
-        }, 10);
-        setTimeout(() => {
-          clearInterval(interval);
-        }, 1000);
-      });
-    });
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-  const materials = useMemo(() => {
-    return textures.map(
-      (texture) =>
-        new THREE.MeshPhysicalMaterial({
-          map: texture,
-          emissive: "#ffffff",
-          emissiveMap: texture,
-          emissiveIntensity: 0.3,
-          metalness: 0.5,
-          roughness: 1,
-          clearcoat: 0.1,
-        })
+    if (!isVisible || isHeld) return;
+    const timer = setInterval(
+      () => setActive((index) => (index + 1) % allTech.length),
+      1800
     );
-  }, []);
+    return () => clearInterval(timer);
+  }, [isVisible, isHeld]);
+
+  const renderRing = (stack: Tech[], offset: number, className: string) => (
+    <div className={`orbit-ring ${className}`}>
+      {stack.map((tech, index) => {
+        const Icon = tech.icon ? icons[tech.icon] : null;
+        const globalIndex = offset + index;
+        return (
+          <div
+            className="orbit-slot"
+            key={tech.name}
+            style={
+              { "--angle": `${(360 / stack.length) * index}deg` } as CSSProperties
+            }
+          >
+            <button
+              className={`orbit-planet ${
+                globalIndex === active ? "orbit-planet-active" : ""
+              }`}
+              style={{ "--brand": tech.color } as CSSProperties}
+              onMouseEnter={() => {
+                setIsHeld(true);
+                setActive(globalIndex);
+              }}
+              onMouseLeave={() => setIsHeld(false)}
+              onFocus={() => setActive(globalIndex)}
+              onClick={() => setActive(globalIndex)}
+              aria-label={`${tech.name} — ${tech.group}`}
+              data-cursor="disable"
+            >
+              {Icon ? <Icon /> : <span>{tech.mark}</span>}
+            </button>
+          </div>
+        );
+      })}
+    </div>
+  );
+
+  const current = allTech[active];
 
   return (
-    <div className="techstack" ref={containerRef}>
-      <h2> My Techstack</h2>
-
-      <Canvas
-        frameloop={isVisible ? "always" : "never"}
-        dpr={[1, 1.5]}
-        shadows
-        gl={{ alpha: true, stencil: false, depth: false, antialias: false }}
-        camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
-        onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}
-        className="tech-canvas"
-      >
-        <ambientLight intensity={1} />
-        <spotLight
-          position={[20, 20, 25]}
-          penumbra={1}
-          angle={0.2}
-          color="white"
-          castShadow
-          shadow-mapSize={[512, 512]}
-        />
-        <directionalLight position={[0, 5, -4]} intensity={2} />
-        <Physics gravity={[0, 0, 0]} paused={!isVisible}>
-          <Pointer isActive={isActive} />
-          {spheres.map((props, i) => (
-            <SphereGeo
-              key={i}
-              {...props}
-              material={materials[Math.floor(Math.random() * materials.length)]}
-              isActive={isActive}
-            />
-          ))}
-        </Physics>
-        <Environment
-          files={`${baseUrl}models/char_enviorment.hdr`}
-          environmentIntensity={0.5}
-          environmentRotation={[0, 4, 2]}
-        />
-        <EffectComposer enableNormalPass={false}>
-          <N8AO color="#0f002c" aoRadius={2} intensity={1.15} />
-        </EffectComposer>
-      </Canvas>
+    <div
+      className={`techstack ${isVisible ? "techstack-in" : ""} ${
+        isHeld ? "techstack-held" : ""
+      }`}
+      ref={sectionRef}
+    >
+      <h2>
+        My <span>Techstack</span>
+      </h2>
+      <div className="orbit">
+        {renderRing(productStack, mlStack.length, "orbit-ring-outer")}
+        {renderRing(mlStack, 0, "orbit-ring-inner")}
+        <div
+          className="orbit-core"
+          style={{ "--brand": current.color } as CSSProperties}
+          aria-live="polite"
+        >
+          <div className="orbit-core-name" key={current.name}>
+            {current.name}
+          </div>
+          <div className="orbit-core-group">{current.group}</div>
+        </div>
+      </div>
     </div>
   );
 };

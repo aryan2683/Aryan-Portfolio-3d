@@ -17,7 +17,13 @@ export const profile: Profile = {
     line2: { primary: "Engineer", secondary: "Security" },
   },
   about:
-    "I am an AI Engineer working on production NLP and LLM security at Quokka Labs. On LangProtect I train RoBERTa-based NER models that redact PII, PHI, PCI and secrets across 100+ sensitive-data entities, build the ~200K-sample datasets behind each entity pipeline, and run a production evaluator that measures true positives, false positives and false negatives on live traffic. I have also engineered a RAG pipeline for a real-time AI avatar and benchmarked local models for prompt-injection detection. Before AI, I shipped iOS products in Swift through 4+ App Store releases — so I care as much about what reaches production as what scores well offline.",
+    "I train the models that redact sensitive data before an LLM ever sees it — then prove they hold up on live traffic.",
+  aboutAlso: [
+    "AI Engineer @ Quokka Labs",
+    "RAG pipeline for a real-time AI avatar",
+    "Prompt-injection model benchmarking",
+    "iOS in Swift before AI",
+  ],
   proofPoints: [
     { id: "entities", value: "100+", label: "Sensitive-Data Entities" },
     { id: "samples", value: "~200K", label: "Samples per Entity Pipeline" },

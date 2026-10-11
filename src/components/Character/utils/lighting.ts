@@ -5,7 +5,7 @@ import { gsap } from "gsap";
 const baseUrl = import.meta.env.BASE_URL;
 
 const setLighting = (scene: THREE.Scene) => {
-  const directionalLight = new THREE.DirectionalLight(0xd6b36a, 0);
+  const directionalLight = new THREE.DirectionalLight(0xd4af37, 0);
   directionalLight.intensity = 0;
   directionalLight.position.set(-0.47, -0.32, -1);
   directionalLight.castShadow = true;
@@ -15,7 +15,7 @@ const setLighting = (scene: THREE.Scene) => {
   directionalLight.shadow.camera.far = 50;
   scene.add(directionalLight);
 
-  const pointLight = new THREE.PointLight(0xb8872f, 0, 100, 3);
+  const pointLight = new THREE.PointLight(0xb8860b, 0, 100, 3);
   pointLight.position.set(3, 12, 4);
   pointLight.castShadow = true;
   scene.add(pointLight);

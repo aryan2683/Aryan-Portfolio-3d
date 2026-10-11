@@ -32,8 +32,10 @@ export interface Profile {
     line1: RotatingPair;
     line2: RotatingPair;
   };
-  /** About-section paragraph. */
+  /** About-section lead sentence. */
   about: string;
+  /** Short chips under the About section's motion graphic. */
+  aboutAlso: string[];
   proofPoints: ProofPoint[];
   location: string;
 }

@@ -232,7 +232,7 @@
   justify-content: center;
   align-items: center;
   font-size: 25px;
-  box-shadow: 0px 0px 10px 0px rgba(214, 179, 106, 0.32),
+  box-shadow: 0px 0px 10px 0px rgba(212, 175, 55, 0.32),
     inset 0px 0px 10px 0px #2a1d0f;
   transition: 0.3s;
   opacity: 0;
