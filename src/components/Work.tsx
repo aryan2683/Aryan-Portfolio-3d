@@ -89,8 +89,7 @@ const Work = () => {
                         </div>
                         {project.confidential && (
                           <p className="carousel-confidential">
-                            Confidential enterprise platform — public link
-                            unavailable.
+                            No public link available for this project.
                           </p>
                         )}
                       </div>

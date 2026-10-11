@@ -5,7 +5,7 @@ A production-style personal portfolio built with React, TypeScript, Three.js, Re
 This project highlights:
 - A 3D interactive tech stack section
 - Smooth scroll and transition effects
-- App showcase carousel for iOS projects
+- Project carousel covering LLM security, RAG and iOS work
 - Focused sections for profile, experience, and contact
 
 ## Live Preview
@@ -53,10 +53,10 @@ sequenceDiagram
 
 - **Landing**: Intro headline and role identity
 - **About**: Short professional summary
-- **What I Do**: Capability cards for iOS delivery and reliability focus
+- **What I Do**: Capability cards for LLM security, data and evaluation, and product engineering
 - **Career**: Timeline-based role and impact overview
-- **My Work**: 3 featured iOS projects (LangTalk, SmartCash, SmartGen)
-- **Tech Stack**: Interactive 3D scene with Swift/Firebase/iOS branding
+- **My Work**: 4 featured projects (LangProtect, AI Avatar, LangTalk, SmartGen Energy)
+- **Tech Stack**: Interactive 3D scene with Swift and ML branding
 - **Contact**: Direct links for LinkedIn and Email
 
 ## Tech Stack

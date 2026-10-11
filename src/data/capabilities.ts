@@ -2,51 +2,49 @@ import type { Capability } from "../types/portfolio";
 
 export const capabilities: Capability[] = [
   {
-    id: "applied-ml",
-    title: "APPLIED ML & AI SECURITY",
-    subtitle: "Transformer Models for Sensitive-Data Detection",
+    id: "llm-security",
+    title: "LLM SECURITY",
+    subtitle: "NER Models for PII, PHI, PCI and Secrets",
     description:
-      "I fine-tune RoBERTa token-classification models for PHI, PCI and secret-code detection — generating synthetic datasets, building adversarial evaluations and running false-positive/false-negative error analysis.",
+      "I train RoBERTa-based NER models that catch sensitive data before it reaches an LLM — 100+ entities — and benchmark local decision models for prompt-injection detection and security routing.",
     tags: [
       "RoBERTa",
       "NER",
-      "Token Classification",
-      "PHI · PCI · Secrets",
-      "Synthetic Data",
-      "Adversarial Evaluation",
-      "Error Analysis",
+      "PII / PHI / PCI Redaction",
+      "Prompt Injection Detection",
+      "Intent Classification",
+      "AI Guardrails",
     ],
   },
   {
-    id: "ios-engineering",
-    title: "PRODUCTION IOS ENGINEERING",
-    subtitle: "End-to-End Mobile Product Delivery",
+    id: "data-evaluation",
+    title: "LIVE EVALUATION",
+    subtitle: "Datasets That Train It, Evaluators That Prove It",
     description:
-      "I build and ship production iOS features end-to-end — streaming AI chat, audio transcription, push notifications, subscriptions and in-app purchases — through App Store delivery.",
+      "I build and clean ~200K-sample datasets per entity pipeline — deduplication, balancing, hard negatives, OCR and formatting variations — and run a production evaluator that measures TP/FP/FN on live traffic to find weak entities.",
     tags: [
+      "Dataset Engineering",
+      "Hard Negatives",
+      "Model Evaluation",
+      "Model Observability",
+      "Fine-Tuning",
+      "Optuna",
+    ],
+  },
+  {
+    id: "product-engineering",
+    title: "RAG & PRODUCT",
+    subtitle: "From Retrieval Pipelines to the App Store",
+    description:
+      "I engineered a RAG pipeline for a real-time AI avatar and shipped production iOS apps in Swift, SwiftUI and UIKit through 4+ App Store releases — AI that ends up in a product people use.",
+    tags: [
+      "RAG",
+      "Real-Time Streaming",
+      "REST APIs",
       "Swift",
       "SwiftUI",
-      "UIKit",
-      "MVVM",
-      "REST APIs",
-      "Subscriptions & IAP",
-      "App Store",
-    ],
-  },
-  {
-    id: "ownership",
-    title: "ENGINEERING OWNERSHIP",
-    subtitle: "Architecture, Reviews and Release Ownership",
-    description:
-      "I own work beyond the code — modular architecture, state management, performance optimization including reducing unnecessary API calls, PR reviews, production debugging, technical interviews and release ownership.",
-    tags: [
       "Modular Architecture",
-      "State Management",
-      "Performance",
-      "PR Reviews",
-      "Production Debugging",
-      "Technical Interviews",
-      "Release Ownership",
+      "App Store Deployment",
     ],
   },
 ];

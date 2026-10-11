@@ -32,7 +32,8 @@ const Scene = () => {
         antialias: true,
       });
       renderer.setSize(container.width, container.height);
-      renderer.setPixelRatio(window.devicePixelRatio);
+      // Tuning knob: 2 is sharper on retina screens but renders ~1.8x the pixels
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1;
       canvasDiv.current.appendChild(renderer.domElement);
@@ -106,8 +107,18 @@ const Scene = () => {
         landingDiv.addEventListener("touchstart", onTouchStart);
         landingDiv.addEventListener("touchend", onTouchEnd);
       }
+      // The model scrolls out of view after "What I Do" — stop drawing it then
+      let isVisible = true;
+      const visibilityObserver = new IntersectionObserver(
+        ([entry]) => (isVisible = entry.isIntersecting)
+      );
+      visibilityObserver.observe(canvasDiv.current);
       const animate = () => {
         requestAnimationFrame(animate);
+        if (!isVisible) {
+          clock.getDelta();
+          return;
+        }
         if (headBone) {
           handleHeadRotation(
             headBone,
@@ -128,6 +139,7 @@ const Scene = () => {
       animate();
       return () => {
         clearTimeout(debounce);
+        visibilityObserver.disconnect();
         scene.clear();
         renderer.dispose();
         window.removeEventListener("resize", () =>
